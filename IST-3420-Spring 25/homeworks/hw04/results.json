@@ -1,0 +1,59 @@
+{
+    "tests": [
+        {
+            "name": "Public Tests",
+            "visibility": "visible",
+            "output": "q1_5 results: All test cases passed!\n\nq1_1 results: All test cases passed!\n\nq1_4 results: All test cases passed!\n\nq2_3 results: All test cases passed!\n\nq1_7 results: All test cases passed!\n\nq2_1 results: All test cases passed!\n\nq2_5 results: All test cases passed!",
+            "status": "passed"
+        },
+        {
+            "name": "q1_5",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_5 results: All test cases passed!"
+        },
+        {
+            "name": "q1_1",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_1 results: All test cases passed!"
+        },
+        {
+            "name": "q1_4",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_4 results: All test cases passed!"
+        },
+        {
+            "name": "q2_3",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q2_3 results: All test cases passed!"
+        },
+        {
+            "name": "q1_7",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_7 results: All test cases passed!"
+        },
+        {
+            "name": "q2_1",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q2_1 results: All test cases passed!"
+        },
+        {
+            "name": "q2_5",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q2_5 results: All test cases passed!"
+        }
+    ]
+}

@@ -1,0 +1,66 @@
+{
+    "tests": [
+        {
+            "name": "Public Tests",
+            "visibility": "visible",
+            "output": "q2_6 results: All test cases passed!\n\nq2_7 results: All test cases passed!\n\nq1_4 results: All test cases passed!\n\nq2_8 results: All test cases passed!\n\nq2_4 results: All test cases passed!\n\nq1_3 results: All test cases passed!\n\nq2_1 results: All test cases passed!\n\nq2_5 results: All test cases passed!",
+            "status": "passed"
+        },
+        {
+            "name": "q2_6",
+            "score": 1.25,
+            "max_score": 1.25,
+            "visibility": "hidden",
+            "output": "q2_6 results: All test cases passed!"
+        },
+        {
+            "name": "q2_7",
+            "score": 1.25,
+            "max_score": 1.25,
+            "visibility": "hidden",
+            "output": "q2_7 results: All test cases passed!"
+        },
+        {
+            "name": "q1_4",
+            "score": 1.5,
+            "max_score": 1.5,
+            "visibility": "hidden",
+            "output": "q1_4 results: All test cases passed!"
+        },
+        {
+            "name": "q2_8",
+            "score": 1.25,
+            "max_score": 1.25,
+            "visibility": "hidden",
+            "output": "q2_8 results: All test cases passed!"
+        },
+        {
+            "name": "q2_4",
+            "score": 1.25,
+            "max_score": 1.25,
+            "visibility": "hidden",
+            "output": "q2_4 results: All test cases passed!"
+        },
+        {
+            "name": "q1_3",
+            "score": 1.5,
+            "max_score": 1.5,
+            "visibility": "hidden",
+            "output": "q1_3 results: All test cases passed!"
+        },
+        {
+            "name": "q2_1",
+            "score": 1.5,
+            "max_score": 1.5,
+            "visibility": "hidden",
+            "output": "q2_1 results: All test cases passed!"
+        },
+        {
+            "name": "q2_5",
+            "score": 1.25,
+            "max_score": 1.25,
+            "visibility": "hidden",
+            "output": "q2_5 results: All test cases passed!"
+        }
+    ]
+}

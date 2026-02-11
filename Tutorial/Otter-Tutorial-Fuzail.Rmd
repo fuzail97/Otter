@@ -1,0 +1,868 @@
+---
+output:
+  word_document: default
+  html_document:
+    css: colour.css
+    theme: null
+    self_contained: true
+  pdf_document: default
+---
+
+
+# OTTER GRADER: ENVIRONMENT SETUP & DEPENDENCIES
+
+## Phase 1: Installation and Virtual Environment
+
+---
+
+## PREREQUISITES
+
+**Required Python Version:** `3.12.2`  
+**Otter Grader Version:** Latest (Fallback to `4.4.1` if `otter assign` fails)
+
+---
+
+## 1. INSTALL PYTHON 3.12.2
+
+### For Windows:
+1. Download the installer from python.org: [Python 3.12.2 Downloads](https://www.python.org/downloads/release/python-3122/)
+2. Run the installer.
+3. **CRITICAL STEP:** Check the box **"Add Python to PATH"** before clicking Install.
+
+### For Mac (Intel or Apple Silicon):
+
+**Option A: Official Installer (Easiest)**
+1. Download the macOS 64-bit universal2 installer: [Python 3.12.2 Downloads](https://www.python.org/downloads/release/python-3122/)
+2. Run the `.pkg` file and follow instructions.
+
+**Option B: Using Homebrew (If you prefer CLI)**  
+Run: `brew install python@3.12`
+
+---
+
+## 2. CREATE & ACTIVATE VIRTUAL ENVIRONMENT
+
+Run these commands in your terminal (Mac) or Command Prompt/PowerShell (Windows).
+
+### For Windows:
+
+**Step A: Create the environment**  
+Run: `py -3.12 -m venv .venv`
+
+**Step B: Activate the environment**  
+Run: `.\.venv\Scripts\activate`
+
+### For Mac / Linux:
+
+**Step A: Create the environment**  
+Run: `python3.12 -m venv .venv`
+
+**Step B: Activate the environment**  
+Run: `source .venv/bin/activate`
+
+(You will know it worked when you see `(.venv)` appear at the start of your command line.)
+
+---
+
+## 3. INSTALL JUPYTER & OTTER GRADER
+
+Ensure your virtual environment is active `(.venv)` before running these.
+
+**Step A: Install Jupyter Notebook**  
+Run: `pip install jupyter`
+
+**Step B: Install Otter Grader**
+
+*Option 1: Install Latest Version (Recommended First)*  
+Run: `pip install otter-grader`
+
+*Option 2: Downgrade (ONLY if otter assign throws errors)*  
+If you encounter issues generating the distribution folder later, run:  
+`pip uninstall otter-grader` then `pip install otter-grader==4.4.1`
+
+**Step C: Verify Installation**  
+Check that the correct versions are active inside your environment:  
+Run: `python --version` (Should output: Python 3.12.2)  
+Run: `otter --version` (Should output: Otter-Grader version X.X.X)
+
+# OTTER GRADER: NOTEBOOK CREATION & STRUCTURE
+
+## Phase 2: Initializing the Source Notebook - Please refer any source file or source-hw03-numpy.ipynb
+
+---
+
+## 1. LAUNCH JUPYTER NOTEBOOK
+
+*Ensure your virtual environment `.venv` is active before running these commands.*
+
+**Step A: Launch the Server**  
+Verify venv is active (Mac/Linux: `source .venv/bin/activate` | Windows: `.\.venv\Scripts\activate`)  
+Then run: `jupyter notebook`
+
+**Step B: Create File**  
+In the Jupyter interface, click **New → Python 3 (ipykernel)**.  
+Rename the notebook (e.g., `hw01-source.ipynb`).
+
+---
+
+## 2. ASSIGNMENT CONFIGURATION (Metadata)
+
+This must be the very first cell in your notebook.
+
+1. Create a new cell at the top.
+2. Change the cell type from **Code** to **Raw NBConvert** (in the toolbar).
+3. Paste the following configuration (edit `points_possible` as needed):
+
+`# ASSIGNMENT CONFIG`  
+`init_cell: true`  
+`export_cell:`  
+&nbsp;&nbsp;`force_save: true`  
+&nbsp;&nbsp;`pdf: false`  
+&nbsp;&nbsp;`template_pdf: false`  
+`generate:`  
+&nbsp;&nbsp;`points_possible: 100.0`  
+&nbsp;&nbsp;`show_stdout: true`  
+&nbsp;&nbsp;`pagebreaks: true`  
+&nbsp;&nbsp;`zip: false`
+
+---
+
+## 3. IMPORTANT: STRATEGY FOR HIDDEN TESTS
+
+
+While you can write hidden tests directly in this notebook alongside public tests, I would recommend against it.
+
+- Write only **Public Tests** in this source notebook (for students to check basic syntax).
+- Write **Hidden Tests** separately in an external IDE (VS Code/PyCharm) as Python test files.
+- Create the `autograder.zip` manually later.
+
+**Why?** This allows you to fix/update grading logic without having to regenerate and redistribute the entire source notebook file to students.
+
+---
+
+## 4. QUESTION SKELETON (Cell Structure)
+
+Every auto-graded question must follow this specific sequence of cells. You must use **Raw NBConvert** cells for the Otter tags.
+
+**Cell 1: Question Metadata (Type: Raw NBConvert)**  
+`# BEGIN QUESTION`  
+`name: q1`  
+`points:`  
+&nbsp;&nbsp;`- 0  # Points for public test 1`  
+&nbsp;&nbsp;`- 10 # Points for hidden test (if you were including them here)`
+
+**Cell 2: Question Text (Type: Markdown)**  
+`### Question 1`  
+`Write a function 'square' that returns the square of a number.`
+
+**Cell 3: Solution Start (Type: Raw NBConvert)**  
+`# BEGIN SOLUTION`
+
+**Cell 4: The Solution Code (Type: Code)**  
+`def square(x):`  
+&nbsp;&nbsp;&nbsp;&nbsp;`return x ** 2 # SOLUTION`
+
+**Cell 5: Solution End (Type: Raw NBConvert)**  
+`# END SOLUTION`
+
+
+# OTTER GRADER: QUESTION SKELETON
+
+## Standard Cell Sequence
+
+---
+
+### Cell 1 [Type: Raw NBConvert]
+
+`# BEGIN QUESTION`  
+`name: question_id`  
+`points:`  
+&nbsp;&nbsp;`- 0`  
+&nbsp;&nbsp;`- 0`
+
+---
+
+### Cell 2 [Type: Markdown]
+
+`**Question Prompt Here**`
+
+---
+
+### Cell 3 [Type: Raw NBConvert]
+
+`# BEGIN SOLUTION`
+
+---
+
+### Cell 4 [Type: Code]
+
+`answer = ... # SOLUTION`
+
+---
+
+### Cell 5 [Type: Raw NBConvert]
+
+`# END SOLUTION`
+
+---
+
+### Cell 6 [Type: Raw NBConvert]
+
+`# BEGIN TESTS`
+
+---
+
+### Cell 7 [Type: Code]
+
+`assert answer == expected_value`
+
+---
+
+### Cell 8 [Type: Raw NBConvert]
+
+`# END TESTS`
+
+---
+
+### Cell 9 [Type: Raw NBConvert]
+
+`# END QUESTION`
+
+---
+
+## Quick Reference
+
+**Raw NBConvert cells contain:** Otter directives (BEGIN QUESTION, BEGIN SOLUTION, END SOLUTION, BEGIN TESTS, END TESTS, END QUESTION)
+
+**Markdown cells contain:** Student-facing question text and instructions
+
+**Code cells contain:** Solution code (with `# SOLUTION` comment) and test assertions
+
+**Points array:** `- 0` for public tests (students see), non-zero values for hidden tests (if included in notebook)
+
+
+**Cell 6: Tests Start (Type: Raw NBConvert)**  
+`# BEGIN TESTS`
+
+**Cell 7: Public Tests (Type: Code)**  
+`# Students see this`  
+`assert square(2) == 4`  
+`assert square(3) == 9`
+
+**Cell 8: Tests End (Type: Raw NBConvert)**  
+`# END TESTS`
+
+**Cell 9: Question End (Type: Raw NBConvert)**  
+`# END QUESTION`
+
+## Phase 3: Logic and Formatting Rules
+
+---
+
+## 1. MATCHING POINTS TO TESTS
+
+**Critical Rule:**  
+The number of entries in your `points:` list (in the `# BEGIN QUESTION` cell) **MUST** exactly match the number of test cells (code cells) located between `# BEGIN TESTS` and `# END TESTS`.
+
+**Example:**  
+If you have **3** distinct test cases you want to run:
+
+**Metadata Cell:**  
+`# BEGIN QUESTION`  
+`name: q1`  
+`points:`  
+&nbsp;&nbsp;`- 0   # Corresponds to Test Cell 1 (Public)`  
+&nbsp;&nbsp;`- 0   # Corresponds to Test Cell 2 (Public)`  
+&nbsp;&nbsp;`- 10  # Corresponds to Test Cell 3 (Hidden/Graded)`
+
+**Test Section:**  
+You must provide exactly **3 separate code cells** between the `# BEGIN TESTS` and `# END TESTS` tags.
+
+---
+
+## 2. SCAFFOLDING SOLUTIONS (Manual vs. Auto)
+
+### How the `# SOLUTION` Tag Works (Standard):
+
+Normally, adding `# SOLUTION` at the end of a line instructs Otter to replace that entire line with `...` in the student version.
+
+- **Source:** `x = np.arange(10) # SOLUTION`
+- **Student:** `x = ...`
+
+### The Limitation:
+
+This method deletes everything on the line. You cannot use it if you want to give students a partial hint like `x = np.arange(...)`.
+
+### RECOMMENDATION: Manual Scaffolding
+
+Since we are writing hidden tests externally and want to provide specific code hints (skeletons), **DO NOT** use the `# SOLUUTION`  for code cells where you need partial scaffolding.
+
+Instead, **manually write exactly what you want the student to see** directly in the code cell.
+
+**Do this (Manual Scaffolding):**  
+`# BEGIN SOLUTION`  
+`arr = np.arange(...)`  
+`# END SOLUTION`  
+`# This allows you to control exactly how much help to give`  
+`Student notebook view will look like this`
+`arr = np.arange(...)`
+
+
+**Avoid this (Auto-Replacement):**  
+`# BEGIN SOLUTION`  
+`arr = np.arange(10) # SOLUTION`  
+`# END SOLUTION`  
+`# This would result in 'arr = ...' which removes your hint!`
+
+---
+
+## 3. WRITING ROBUST TESTS
+
+To ensure your tests run correctly in all environments, follow these strict guidelines for the section between `# BEGIN TESTS` and `# END TESTS`:
+
+**Self-Contained Imports:** Always import necessary modules (`import numpy as np`, `import pandas as pd`) inside the test cell, even if you imported them earlier in the notebook. This prevents failures if cells are run out of order.
+
+**One Cell Per test:** Group your test cases into a single cell. Do not split a single logical test across multiple cells.
+
+### Example of a Perfect Test Cell:
+
+This entire block goes into **ONE code cell** inside the tests section:
+
+`import numpy as np # Re-import for safety`
+
+`# Define expected values`  
+`expected = np.array([0, 1, 2, 3, 4])`
+
+`# Assertions`  
+`assert isinstance(arr, np.ndarray), "Answer must be a NumPy array"`  
+`assert arr.shape == (5,), "Array must have 5 elements"`  
+`assert np.array_equal(arr, expected), f"Expected {expected}, but got {arr}"`
+
+---
+
+
+## Key Takeaways
+
+- **Points list length = Number of test code cells** between BEGIN/END TESTS
+- **Manual scaffolding** gives you more control than auto-replacement with `# SOLUTION`
+- **Always re-import modules** in test cells for robustness
+- **Group related assertions** in a single test cell that maps to one point value
+
+## Phase 4: Running Otter Assign
+
+---
+
+## 1. THE OTTER ASSIGN COMMAND
+
+Once your source notebook (e.g., `hw01-source.ipynb`) is ready with all metadata, tests, and solutions, you will use the `otter assign` command to generate the distribution files.
+
+This command creates two versions of your notebook:
+
+1. **Student Version:** Solutions stripped, hidden tests removed, public tests kept.
+2. **Autograder Version:** Includes all tests and solutions (for generating the autograder zip later).
+
+### Command Syntax
+
+Run this in your terminal (ensure your `venv` is active):
+
+`otter assign hw01-source.ipynb dist`
+
+Where:
+- `hw01-source.ipynb`: Your master notebook with all solutions and tests.
+- `dist`: The folder where Otter will create the output.
+
+---
+
+## 2. OUTPUT STRUCTURE & STRATEGY
+
+After running the command, you will see a new `dist` folder:
+
+`dist/`  
+&nbsp;&nbsp;`├── autograder/          # CONTAINS: Full notebook + hidden tests + plugin config`  
+&nbsp;&nbsp;`│   └── hw01-source.ipynb`  
+&nbsp;&nbsp;`└── student/             # CONTAINS: Sanitized notebook for distribution`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`└── hw01-source.ipynb`
+
+### ⚠️ IMPORTANT:
+
+**IGNORE** the `dist/autograder` folder for now. Since we are writing hidden tests separately (manually) in the next phase, we will not be using the autograder zip generated here.
+
+**FOCUS** on the `dist/student` folder. This is the file you will actually give to students.
+
+---
+
+## 3. HANDLING DATA FILES
+
+If your homework requires external files (e.g., `data.csv`, `images/`), Otter Assign attempts to copy them automatically, but you should verify this.
+
+### Best Practice:
+
+Ensure your data files are in the same directory as your source notebook before running `assign`. Otter typically copies adjacent files into the `dist` folders.
+
+**If files are missing in `dist/student`:**  
+You can manually copy them, or ensure they are listed in your assignment config (though usually not necessary for simple setups).
+
+Manual fix if needed: `cp data.csv dist/student/`
+
+---
+
+## 4. VERIFY THE STUDENT NOTEBOOK
+
+**Crucial Step:** Before releasing, you must test the student version to ensure you didn't accidentally break the public tests.
+
+1. Open Jupyter Notebook.
+2. Navigate to `dist/student/`.
+3. Open the generated notebook (e.g., `hw01-source.ipynb`).
+4. **Run All Cells:**
+   - Ensure all the `...` scaffolding looks correct.
+   - Ensure all Public Tests pass (since they usually check for existence of variables or basic shape).
+   - Note: Code requiring the actual solution will obviously fail until you fill it in (simulating a student).
+
+---
+
+## Additional Resources
+
+The Otter Grader documentation video "Otter Grader: A Lightweight Solution for Creating and Grading Jupyter Notebooks" explains the `otter assign` workflow and how it transforms your master notebook into a student-facing version: https://www.youtube.com/watch?v=9_x532_2T2w
+
+I have also included the Official Otter-Grader tutorials which has 5 videos.
+
+
+# OTTER GRADER: HIDDEN TESTS & DATA MANAGEMENT
+
+## Phase 5: External Test Configuration
+
+---
+
+## 1. DATA FILE PLACEMENT (CRITICAL)
+
+**Important:**  
+When distributing the assignment to students, **all data files (CSV, TXT, JSON) must be in the exact same folder as the student's `.ipynb` notebook.**
+
+- **DO NOT** use relative paths like `pd.read_csv('../data/file.csv')`. This will break the autograder.
+- **DO** use direct filenames like `pd.read_csv('file.csv')`.
+
+Otter Grader generally assumes a flat directory structure during grading. If your notebook tries to reach up a directory level, it will likely fail inside the containerized grading environment.
+
+---
+
+## 2. HIDDEN TEST FOLDER STRUCTURE
+
+You need a dedicated folder to house your hidden tests. By convention, we call this `hidden-tests`, but any name works.
+
+**File Naming Rule:**  
+The Python (`.py`) file name inside this folder **MUST** exactly match the `name:` tag you defined in the source notebook's `# BEGIN QUESTION` metadata.
+
+**Example Structure:**
+
+`Project_Root/`  
+`├── hw01-source.ipynb       # Your master notebook`  
+`├── data.csv                # Data file`  
+`└── hidden-tests/           # Folder for external tests`  
+&nbsp;&nbsp;&nbsp;&nbsp;`├── q12.py              # Matches question "q12"`  
+&nbsp;&nbsp;&nbsp;&nbsp;`├── q21.py              # Matches question "q21"`  
+&nbsp;&nbsp;&nbsp;&nbsp;`└── q33.py              # Matches question "q33"`
+
+---
+
+## 3. WRITING HIDDEN TESTS (.py Files)
+
+Each `.py` file acts as a standalone test suite for one specific question. Based on the files you provided (e.g., `q12.py`, `q33.py`), here are the standard practices.
+
+### Types of Testing Strategies
+
+**A. Static Testing (Hardcoded Values)**
+
+**Best for:** Simple questions where the answer never changes.
+
+**Method:** You know the answer is exactly 53250000.0, so you assert that the student's variable equals that number.
+
+**Example (from q23.py):**  
+`expected_value = 53250000.0`  
+`assert mark_hurd_pay == expected_value`
+
+**B. Dynamic Testing (Computed Values)**
+
+**Best for:** Dataframes or questions where the input data might change in future semesters.
+
+**Method:** You re-compute the correct answer inside the test file using the raw data and compare it to the student's answer.
+
+**Example:**  
+`# Re-calculate the expected mean from the dataframe provided in context`  
+`expected_mean = data_table.column("Salary").mean()`  
+`assert np.isclose(student_mean, expected_mean)`
+
+**C. Type Checking**
+
+**Best for:** Ensuring students didn't return a string when a number was asked.
+
+**Example (from q21.py):**  
+`assert isinstance(total_pay_type, (str, np.str_)), "Output must be a string type"`
+
+**D. Numerical Precision (The np.isclose Method)**
+
+**Best for:** Floats where floating-point math might cause tiny discrepancies (e.g., 1.0000001 vs 1.0).
+
+**Example (from q12.py):**  
+`# Checks if values are equal within a tolerance of 1e-5`  
+`assert np.isclose(a_percentage, 70.7106, atol=1e-5)`
+
+---
+
+## 4. SKELETAL STRUCTURE OF A TEST FILE
+
+Copy this template for every new hidden test file. You can include multiple `@test_case` functions in a single file to split points (e.g., 1 point for type, 3 points for value).
+
+**Template:**
+
+`from otter.test_files import test_case`  
+`import numpy as np`  
+`from datascience import *`  
+`# Import any other libraries needed for the checks (pandas, etc.)`
+
+`OK_FORMAT = False`
+
+`name = "q12"  # MUST match the filename (without .py) and notebook question name`  
+`points = 4    # Total points for this question`
+
+`# --- TEST CASE 1: TYPE CHECK (1 Point) ---`  
+`@test_case(points=1, hidden=True)`  
+`def test_q12_type(variable_name_from_notebook):`  
+&nbsp;&nbsp;&nbsp;&nbsp;`"""`  
+&nbsp;&nbsp;&nbsp;&nbsp;`Checks if the variable is the correct data type.`  
+&nbsp;&nbsp;&nbsp;&nbsp;`"""`  
+&nbsp;&nbsp;&nbsp;&nbsp;`# Arguments must match variable names exported in the student notebook`  
+&nbsp;&nbsp;&nbsp;&nbsp;`assert isinstance(variable_name_from_notebook, float), "Answer must be a float"`
+
+`# --- TEST CASE 2: VALUE CHECK (3 Points) ---`  
+`@test_case(points=3, hidden=True)`  
+`def test_q12_value(variable_name_from_notebook):`  
+&nbsp;&nbsp;&nbsp;&nbsp;`"""`  
+&nbsp;&nbsp;&nbsp;&nbsp;`Checks the actual value with precision handling.`  
+&nbsp;&nbsp;&nbsp;&nbsp;`"""`  
+&nbsp;&nbsp;&nbsp;&nbsp;`expected = 70.71`  
+&nbsp;&nbsp;&nbsp;&nbsp;`# Use np.isclose for robust float comparison`  
+&nbsp;&nbsp;&nbsp;&nbsp;`assert np.isclose(variable_name_from_notebook, expected, atol=1e-2), \`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`f"Expected {expected}, but got {variable_name_from_notebook}"`
+
+### Key Components Explained:
+
+**`@test_case(points=X, hidden=True)`:** This decorator defines a specific check.
+- `points`: How much this specific check is worth.
+- `hidden=True`: Ensures students don't see this test output when we run the autograder or if the student runs the autograder. Unlike instant checks, where students can see what is being matched.
+
+**Function Arguments:** The arguments passed to your test function (e.g., `def test_val(my_var):`) must match the variable names the student defines in the Jupyter Notebook. Otter automatically injects these variables into your test function.
+
+**Docstrings:** The text inside `""" """` will be shown as a comment in results.json file if they fail the test. Make it helpful to know where the student was wrong!
+
+---
+
+## 5. EXAMPLES FROM FILES
+
+### Example: Multiple Tests in One File (IST3420-Sp25- Lab04-q32.py)
+
+Notice how this file breaks the grading into three distinct parts:
+
+- **Columns Check (1 pt):** `assert compensation.num_columns == 10`
+- **Label Check (1 pt):** `assert "Total Pay ($)" in compensation.labels`
+- **Value Check (2 pts):** `assert np.isclose(...)`
+
+### Example: Robust String Handling (IST3420-Sp25- Lab04-q22.py)
+
+It explicitly checks for the string type first, then checks the value, to prevent the autograder from crashing if the student submits a number instead of a string.
+
+`@test_case(points=1, hidden=True)`  
+`def test_q22_type(mark_hurd_pay_string):`  
+&nbsp;&nbsp;&nbsp;&nbsp;`assert isinstance(mark_hurd_pay_string, str), "Must be a string."`
+
+---
+
+## Best Practices Summary
+
+- **Match test file names to question names** defined in your notebook metadata
+- **Use type checking** before value checking to prevent test crashes
+- **Use `np.isclose()`** for floating-point comparisons to handle precision issues
+- **Write descriptive docstrings** that help students understand what went wrong
+- **Split complex tests** into multiple `@test_case` functions for partial credit
+- **Ensure all data files** are in the same directory as the notebook (no relative paths)
+Here's the critical addition you should include in your hidden tests documentation:
+
+## ⚠️ CRITICAL: POINT ALLOCATION RULE
+
+**When using multiple `@test_case` functions in a single `.py` test file, the sum of all individual test case points MUST equal the total points declared at the top of the file.**
+
+### Example - CORRECT:
+
+`from otter.test_files import test_case`  
+`import numpy as np`
+
+`OK_FORMAT = False`  
+`name = "q12"`  
+`points = 5    # TOTAL points for this question`
+
+`@test_case(points=1, hidden=True)`  
+`def test_type(answer):`  
+&nbsp;&nbsp;&nbsp;&nbsp;`assert isinstance(answer, float)`
+
+`@test_case(points=2, hidden=True)`  
+`def test_range(answer):`  
+&nbsp;&nbsp;&nbsp;&nbsp;`assert 0 <= answer <= 100`
+
+`@test_case(points=2, hidden=True)`  
+`def test_value(answer):`  
+&nbsp;&nbsp;&nbsp;&nbsp;`assert np.isclose(answer, 42.5, atol=0.1)`
+
+**This is correct:** 1 + 2 + 2 = 5 (matches the declared `points = 5`)
+
+### Example - INCORRECT:
+
+`points = 5    # Declared 5 points total`
+
+`@test_case(points=1, hidden=True)`  
+`def test_type(answer): ...`
+
+`@test_case(points=2, hidden=True)`  
+`def test_value(answer): ...`
+
+**This is wrong:** 1 + 2 = 3 ≠ 5 (does not match declared points)
+
+### What Happens If They Don't Match?
+
+Otter Grader will likely throw an error during autograder zip generation or runtime, or worse, may silently award incorrect point values. **Always verify your point arithmetic before finalizing tests.**
+
+### Quick Check Formula:
+
+`Total Points Declared = Sum of all @test_case(points=X) values`
+
+# OTTER GRADER: GENERATING & RUNNING THE AUTOGRADER
+
+## Phase 6: Building the Zip and Debugging
+
+---
+
+## 1. FILE STRUCTURE VERIFICATION
+
+**Before running the generate command**, ensure your directory looks *exactly* like this. The data files must be at the same level as the student notebook, and your hidden tests must be in their own folder.
+
+`Project_Root/`  
+`├── student-notebook.ipynb   # The file students will submit`  
+`├── data.csv                 # Any data files (MUST be here)`  
+`└── hidden-tests/            # Folder containing your .py test files`  
+&nbsp;&nbsp;&nbsp;&nbsp;`├── q1.py`  
+&nbsp;&nbsp;&nbsp;&nbsp;`└── q2.py`
+
+---
+
+## 2. GENERATE THE AUTOGRADER ZIP
+
+Run this command in your terminal from the `Project_Root` folder. This packages your tests and data files into a single deployable zip file.
+
+### The Command:
+
+`otter generate -t hidden-tests data.csv`
+
+`otter generate -t Path of (hidden test file) (data files names)`
+
+
+**Parameters explained:**
+- `-t`: Tells Otter where to find your external tests folder.
+- `data.csv`: Listing the file here ensures it is copied inside the autograder container so tests can access it.
+
+**Output:**  
+You will see a file named `autograder.zip` appear in your current directory.
+
+---
+
+## 3. DEBUGGING & COMMON ERRORS
+
+If `otter generate` fails, it is usually due to syntax errors in your test files or missing paths.
+
+### Debug Flag:
+
+If you suspect an issue, run the command with the verbose flag to see detailed logs:
+
+`otter generate -t hidden-tests data.csv --verbose`
+
+### Common Issues:
+
+- **"Test file not found":** Check that the filenames in `hidden-tests/` match the `name:` tags in your notebook exactly.
+- **Import Errors:** Ensure your test files import everything they need (`import numpy as np`, etc.) inside the file itself.
+- **Data Not Found:** If tests fail claiming they can't read `data.csv`, make sure you included the filename at the end of the `otter generate` command.
+
+---
+
+## 4. RUNNING THE AUTOGRADER LOCALLY
+
+Once `autograder.zip` is created, you should test it against the `student-notebook.ipynb` (filled with correct answers) to ensure everything passes.
+
+### The Command:
+
+`otter run (path to the student submission file)`
+
+### Debug Mode for Running:
+
+If the runner crashes silently or gives vague errors, use the debug flag to see the Python traceback:
+
+`otter run (path to the student submission file) --debug`
+
+---
+
+## 5. Steps 
+
+- Run `otter generate` successfully without errors
+- Test `autograder.zip` locally using `otter run` with a correct solution notebook
+- Verify all tests pass with expected point values
+- Confirm data files are accessible in the autograder environment
+- Check that point totals in `.py` files match declared totals
+
+---
+
+## Additional Resources
+
+The video "Otter Grader Walkthrough" provides a comprehensive walkthrough of the entire lifecycle, from authoring the notebook to running the generation command and debugging locally: https://www.youtube.com/watch?v=9_x532_2T2w
+
+# OTTER GRADER: BATCH GRADING & ANALYTICS
+
+## Phase 7: Automating the Grading Workflow
+
+---
+
+## 1. THE BATCH GRADING STRATEGY
+
+Instead of grading student notebooks one by one manually, we use a Python script to automate the process. This script:
+
+1. Finds every `.ipynb` file in your `submissions` folder.
+2. Runs the `autograder.zip` against each one.
+3. Compiles the scores (total + per question breakdown) into a master CSV.
+
+### Required Directory Structure
+
+Before running the script, ensure your folder looks like this:
+
+`Grading_Root/`  
+`├── autograder.zip              # The zip file generated in Phase 6`  
+`├── batch_grade.py              # The script provided below`  
+`└── submissions/                # FOLDER containing all student .ipynb files`  
+&nbsp;&nbsp;&nbsp;&nbsp;`├── student1_hw01.ipynb`  
+&nbsp;&nbsp;&nbsp;&nbsp;`├── student2_hw01.ipynb`  
+&nbsp;&nbsp;&nbsp;&nbsp;`└── ...`
+
+---
+
+## 2. THE BATCH GRADING SCRIPT
+
+I have included a script named `batch_grade.py`. It includes the logic to capture specific error messages and a visual indicator when finished.
+
+### Script Overview
+
+**Save this as `batch_grade.py` in your grading directory**
+
+### Key Components:
+
+**Import Statements**
+- `import os` - File system operations
+- `import csv` - CSV file writing
+- `import time` - Flashing completion effect
+- `import sys` - Standard output control
+- `from otter.api import grade_submission` - Core grading functionality
+
+**Configuration Variables**
+- `submissions_dir = "submissions"` - Directory containing student notebooks
+- `autograder_path = "autograder.zip"` - Your generated autograder file
+- `csv_filename = "detailed_grading_results.csv"` - Output results file
+
+**Data Structures**
+- `all_grades = []` - List to store all student grade records
+- `all_column_headers = set()` - Set to track all unique question columns across submissions
+
+### Script Workflow:
+
+**Step 1: Iterate Through Submissions**
+- Loop through `os.listdir(submissions_dir)` 
+- Filter for files ending with `.ipynb`
+- Process each notebook sequentially
+
+**Step 2: Grade Each Notebook**
+- Execute `result = grade_submission(submission_path, autograder_path)`
+- This calls Otter's grading engine against the autograder zip
+
+**Step 3: Extract Basic Metrics**
+- Create row dictionary with:
+  - `"submission": filename` - Student's notebook name
+  - `"total_score": result.total` - Points earned
+  - `"possible": result.possible` - Maximum possible points
+  - `"percentage": result.percent * 100` - Grade percentage
+
+**Step 4: Process Question-Level Results**
+- Check if `hasattr(result, "results")` exists
+- Loop through each `question_key, test_result` pair
+- Create formatted header: `header_name = f"{question_key} ({test_result.possible})"`
+- Store score: `row[header_name] = test_result.score`
+- Add header to master set: `all_column_headers.add(header_name)`
+
+**Step 5: Track Failed Tests**
+- For each question where `test_result.score < test_result.possible`:
+  - Extract error details from `test_result.message` or `test_result.output`
+  - Truncate long messages to first 50 characters
+  - Append formatted string to `failed_tests_summary` list
+  - Format: `"Q1 (2/5): AssertionError message..."`
+
+
+**Step 6: Exception Handling**
+- Wrap grading in try-except block
+- Catch crashes or corrupted notebooks
+- Record error: `{"total_score": "ERROR", "Failed Tests": f"CRASHED: {error_message}"}`
+- Continue processing remaining submissions
+
+**Step 7: Prepare CSV Output**
+- Sort column headers: `sorted_column_headers = sorted(list(all_column_headers))`
+- Define field order: `fieldnames = ["submission", "total_score", "possible", "percentage"] + sorted_column_headers + ["Failed Tests"]`
+
+**Step 8: Write Results to CSV**
+- Use `csv.DictWriter(csvfile, fieldnames=fieldnames)`
+- Write header row: `writer.writeheader()`
+- Write all grade rows: `writer.writerow(row)` for each student
+
+**Step 9: Visual Completion Effect**
+- Display flashing message: `"✨ GRADING COMPLETE ✨"`
+- Flash 5 times with 0.5 second intervals
+- Uses `sys.stdout.write()` and `sys.stdout.flush()` for terminal control
+
+### Script Benefits:
+
+**Automated bulk processing** - Grades any number of notebooks without manual intervention  
+**Structured output** - CSV format ready for gradebook import  
+**Crash resilient** - Continues grading even if individual notebooks fail  
+**Question-level breakdown** - See performance on each question separately
+
+---
+
+## 3. HOW TO RUN
+
+1. Open your terminal or command prompt and activate the virtual envitaonment.
+2. Navigate to the folder containing `batch_grade.py`.
+3. Run the following command: `python batch_grade.py`
+
+---
+
+## 4. THE OUTPUT (CSV File)
+
+Once the "✨ GRADING COMPLETE ✨" message flashes, a file named `detailed_grading_results.csv` will appear.
+
+### Columns Explanation:
+
+- **submission:** The filename of the student's notebook.
+- **total_score:** The sum of all points earned.
+- **possible:** The total points possible for the assignment.
+- **percentage:** The final grade percentage.
+- **QXX (Y.Y):** One column per question (e.g., `Q01 (3.0)`). This shows the score earned for that specific question.
+
+---
+
+## 5. WORKFLOW TIPS
+
+**Troubleshooting:**
+- If the script crashes on a specific notebook, that submission will be marked as "ERROR" and grading continues for others
+- Check that `autograder.zip` is in the same directory as `batch_grade.py`
+- Ensure all student submissions are `.ipynb` files (not `.zip` or other formats)
+- Verify your virtual environment is active if you encounter import errors
+

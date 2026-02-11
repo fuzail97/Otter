@@ -1,0 +1,157 @@
+{
+    "tests": [
+        {
+            "name": "Public Tests",
+            "visibility": "visible",
+            "output": "q1_5 results: All test cases passed!\n\nq2_2 results: All test cases passed!\n\nq2_6 results: All test cases passed!\n\nq1_1 results: All test cases passed!\n\nq2_7 results: All test cases passed!\n\nq1_4 results: All test cases passed!\n\nq2_3 results: All test cases passed!\n\nq4_2 results: All test cases passed!\n\nq4_3 results: All test cases passed!\n\nq1_9 results: All test cases passed!\n\nq4_4 results: All test cases passed!\n\nq1_8 results: All test cases passed!\n\nq4_1 results: All test cases passed!\n\nq2_4 results: All test cases passed!\n\nq1_3 results: All test cases passed!\n\nq1_7 results: All test cases passed!\n\nq1_6 results: All test cases passed!\n\nq2_1 results: All test cases passed!\n\nq1_10 results: All test cases passed!\n\nq2_5 results: All test cases passed!\n\nq1_2 results: All test cases passed!",
+            "status": "passed"
+        },
+        {
+            "name": "q1_5",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_5 results: All test cases passed!"
+        },
+        {
+            "name": "q2_2",
+            "score": 3,
+            "max_score": 3,
+            "visibility": "hidden",
+            "output": "q2_2 results: All test cases passed!"
+        },
+        {
+            "name": "q2_6",
+            "score": 2,
+            "max_score": 2,
+            "visibility": "hidden",
+            "output": "q2_6 results: All test cases passed!"
+        },
+        {
+            "name": "q1_1",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_1 results: All test cases passed!"
+        },
+        {
+            "name": "q2_7",
+            "score": 0,
+            "max_score": 2,
+            "visibility": "hidden",
+            "output": "q2_7 results:\n    q2_7 - 1 result:\n        \u274c Test case failed\n        Error at line 15 in test q2_7:\n              assert coin_option == 1, f\"Expected 1, but got {coin_option}.\"\n        AssertionError: Expected 1, but got 3."
+        },
+        {
+            "name": "q1_4",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_4 results: All test cases passed!"
+        },
+        {
+            "name": "q2_3",
+            "score": 0,
+            "max_score": 3,
+            "visibility": "hidden",
+            "output": "q2_3 results:\n    q2_3 - 1 result:\n        \u274c Test case failed\n        Error at line 16 in test q2_3:\n              assert np.isclose(at_least_one_green, expected_value, atol=1e-8), (\n        AssertionError: Expected 0.41764334677006076, but got 1.6310376661280197e-13."
+        },
+        {
+            "name": "q4_2",
+            "score": 3,
+            "max_score": 3,
+            "visibility": "hidden",
+            "output": "q4_2 results: All test cases passed!"
+        },
+        {
+            "name": "q4_3",
+            "score": 5,
+            "max_score": 5,
+            "visibility": "hidden",
+            "output": "q4_3 results: All test cases passed!"
+        },
+        {
+            "name": "q1_9",
+            "score": 5,
+            "max_score": 5,
+            "visibility": "hidden",
+            "output": "q1_9 results: All test cases passed!"
+        },
+        {
+            "name": "q4_4",
+            "score": 5,
+            "max_score": 5,
+            "visibility": "hidden",
+            "output": "q4_4 results: All test cases passed!"
+        },
+        {
+            "name": "q1_8",
+            "score": 2,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_8 results:\n    q1_8 - 1 result:\n        \u2705 Test case passed\n\n    q1_8 - 2 result:\n        \u274c Test case failed\n        Error at line 33 in test q1_8:\n                      assert value == 17, f\"Expected 17 for pocket {pocket}, but got {value}.\"\n        AssertionError: Expected 17 for pocket 6, but got -1."
+        },
+        {
+            "name": "q4_1",
+            "score": 0,
+            "max_score": 3,
+            "visibility": "hidden",
+            "output": "q4_1 results:\n    q4_1 - 1 result:\n        \u274c Test case failed\n        Error at line 18 in test q4_1:\n              assert np.isclose(deck_model_probabilities[0], expected_face_card_probability, atol=1e-5), (\n        AssertionError: Expected face card probability 0.3076923076923077, but got 0.69"
+        },
+        {
+            "name": "q2_4",
+            "score": 0,
+            "max_score": 3,
+            "visibility": "hidden",
+            "output": "q2_4 results:\n    q2_4 - 1 result:\n        \u274c Test case failed\n        Error at line 16 in test q2_4:\n              assert np.isclose(lone_winners, expected_value, atol=1e-8), (\n        AssertionError: Expected 0.0011374153385028288, but got 1.6883788340778328e-13."
+        },
+        {
+            "name": "q1_3",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_3 results: All test cases passed!"
+        },
+        {
+            "name": "q1_7",
+            "score": 2,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_7 results:\n    q1_7 - 1 result:\n        \u274c Test case failed\n        Error at line 16 in test q1_7:\n              assert dollar_bet_on_split('6') == 17, (\n        AssertionError: Expected 17 for pocket '6', but got -1.\n\n    q1_7 - 2 result:\n        \u2705 Test case passed"
+        },
+        {
+            "name": "q1_6",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_6 results: All test cases passed!"
+        },
+        {
+            "name": "q2_1",
+            "score": 0,
+            "max_score": 3,
+            "visibility": "hidden",
+            "output": "q2_1 results:\n    q2_1 - 1 result:\n        \u274c Test case failed\n        Error at line 16 in test q2_1:\n              assert np.isclose(first_three_black, expected_value, atol=1e-8), (\n        AssertionError: Expected 0.10628371482723427, but got 0.0001714677640603566."
+        },
+        {
+            "name": "q1_10",
+            "score": 1,
+            "max_score": 2,
+            "visibility": "hidden",
+            "output": "q1_10 results:\n    q1_10 - 1 result:\n        \u2705 Test case passed\n\n    q1_10 - 2 result:\n        \u274c Test case failed\n        Error at line 22 in test q1_10:\n              assert all(1 <= element <= 3 for element in histogram_statements), (\n        AssertionError: Expected all elements to be between 1 and 3, but got [1 0 1]."
+        },
+        {
+            "name": "q2_5",
+            "score": 2,
+            "max_score": 2,
+            "visibility": "hidden",
+            "output": "q2_5 results: All test cases passed!"
+        },
+        {
+            "name": "q1_2",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_2 results: All test cases passed!"
+        }
+    ]
+}

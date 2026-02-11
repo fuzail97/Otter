@@ -1,0 +1,45 @@
+{
+    "tests": [
+        {
+            "name": "Public Tests",
+            "visibility": "visible",
+            "output": "q1_1 results: All test cases passed!\n\nq00 results: All test cases passed!\n\nq3_1 results: All test cases passed!\n\nq2_1 results: All test cases passed!\n\nq1_2 results: All test cases passed!",
+            "status": "passed"
+        },
+        {
+            "name": "q1_1",
+            "score": 2,
+            "max_score": 2,
+            "visibility": "hidden",
+            "output": "q1_1 results: All test cases passed!"
+        },
+        {
+            "name": "q00",
+            "score": 0,
+            "max_score": 2,
+            "visibility": "hidden",
+            "output": "q00 results:\n    q00 - 1 result:\n        \u274c Test case failed\n        Error at line 12 in test q00:\n              assert \"workspace\" in q00 and \"python\" in q00, f\"Expected 'workspace' and 'python' in the working directory path, but got {q00}.\"\n        AssertionError: Expected 'workspace' and 'python' in the working directory path, but got /private/var/folders/nz/mvnqvw8n0pz05m68yk7mqfn00000gn/T/tmp86t69384/autograder/submission."
+        },
+        {
+            "name": "q3_1",
+            "score": 0,
+            "max_score": 2,
+            "visibility": "hidden",
+            "output": "q3_1 results:\n    q3_1 - 1 result:\n        \u274c Test case failed\n        Error at line 10 in test q3_1:\n              assert q3_1 == True, f\"Expected q3_1 to be True, but got {q3_1}\"\n        AssertionError: Expected q3_1 to be True, but got None"
+        },
+        {
+            "name": "q2_1",
+            "score": 2,
+            "max_score": 2,
+            "visibility": "hidden",
+            "output": "q2_1 results: All test cases passed!"
+        },
+        {
+            "name": "q1_2",
+            "score": 0,
+            "max_score": 2,
+            "visibility": "hidden",
+            "output": "q1_2 results:\n    q1_2 - 1 result:\n        \u274c Test case failed\n        Error at line 22 in test q1_2:\n              assert q1_2.strip() in valid_outputs, f\"Expected a valid 'Hello World' output, but got: {q1_2}\"\n        AssertionError: Expected a valid 'Hello World' output, but got: hello, world hello, world from VS Code"
+        }
+    ]
+}

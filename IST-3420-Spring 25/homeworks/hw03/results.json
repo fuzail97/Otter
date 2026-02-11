@@ -1,0 +1,129 @@
+{
+    "tests": [
+        {
+            "name": "Public Tests",
+            "visibility": "visible",
+            "output": "q1_5 results: All test cases passed!\n\nq2_2 results: All test cases passed!\n\nq3_3 results: All test cases passed!\n\nq2_6 results: All test cases passed!\n\nq1_1 results: All test cases passed!\n\nq1_4 results: All test cases passed!\n\nq2_3 results: All test cases passed!\n\nq4_3 results: All test cases passed!\n\nq4_1 results: All test cases passed!\n\nq2_4 results: All test cases passed!\n\nq1_3 results: All test cases passed!\n\nq3_5 results: All test cases passed!\n\nq1_7 results: All test cases passed!\n\nq1_6 results: All test cases passed!\n\nq2_1 results: All test cases passed!\n\nq1_2 results: All test cases passed!\n\nq3_4 results: All test cases passed!",
+            "status": "passed"
+        },
+        {
+            "name": "q1_5",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_5 results: All test cases passed!"
+        },
+        {
+            "name": "q2_2",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q2_2 results: All test cases passed!"
+        },
+        {
+            "name": "q3_3",
+            "score": 0,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q3_3 results:\n    q3_3 - 1 result:\n        \u274c Test case failed\n        Error at line 17 in test q3_3:\n              assert unit_meaning == expected_value, \\\n        AssertionError: Expected unit_meaning to be 1, but got 3"
+        },
+        {
+            "name": "q2_6",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q2_6 results: All test cases passed!"
+        },
+        {
+            "name": "q1_1",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_1 results: All test cases passed!"
+        },
+        {
+            "name": "q1_4",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_4 results: All test cases passed!"
+        },
+        {
+            "name": "q2_3",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q2_3 results: All test cases passed!"
+        },
+        {
+            "name": "q4_3",
+            "score": 0,
+            "max_score": 5,
+            "visibility": "hidden",
+            "output": "q4_3 results:\n    q4_3 - 1 result:\n        \u274c Test case failed\n        Error at line 18 in test q4_3:\n              assert histogram_column_y == expected_value, \\\n        AssertionError: Expected 2, but got 1"
+        },
+        {
+            "name": "q4_1",
+            "score": 0,
+            "max_score": 5,
+            "visibility": "hidden",
+            "output": "q4_1 results:\n    q4_1 - 1 result:\n        \u274c Test case failed\n        Error at line 17 in test q4_1:\n              assert histogram_column_x == expected_value, \\\n        AssertionError: Expected 3, but got 1"
+        },
+        {
+            "name": "q2_4",
+            "score": 0,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q2_4 results:\n    q2_4 - 1 result:\n        \u274c Test case failed\n        Error at line 17 in test q2_4:\n              assert visualization == expected_value, \\\n        AssertionError: Expected visualization to be 3 (Scatter Plot), but got 1"
+        },
+        {
+            "name": "q1_3",
+            "score": 2,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_3 results:\n    q1_3 - 1 result:\n        \u274c Test case failed\n        Error at line 17 in test q1_3:\n              assert greatest_nei.num_rows == 11, \\\n        AssertionError: Expected 11 rows in `greatest_nei`, but got 12.\n\n    q1_3 - 2 result:\n        \u2705 Test case passed"
+        },
+        {
+            "name": "q3_5",
+            "score": 0,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q3_5 results:\n    q3_5 - 1 result:\n        \u274c Test case failed\n        Error at line 17 in test q3_5:\n              assert boston_median_bin == expected_value, \\\n        AssertionError: Expected 3, but got 3.1"
+        },
+        {
+            "name": "q1_7",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_7 results: All test cases passed!"
+        },
+        {
+            "name": "q1_6",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_6 results: All test cases passed!"
+        },
+        {
+            "name": "q2_1",
+            "score": 0,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q2_1 results:\n    q2_1 - 1 result:\n        \u274c Test case failed\n        Error at line 17 in test q2_1:\n              assert abs(us_birth_rate - expected_value) < 1e-2, \\\n        AssertionError: Expected birth rate close to 0.012358536498646102, but got 0.8258836496613531"
+        },
+        {
+            "name": "q1_2",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q1_2 results: All test cases passed!"
+        },
+        {
+            "name": "q3_4",
+            "score": 0,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q3_4 results:\n    q3_4 - 1 result:\n        \u274c Test case failed\n        Error at line 19 in test q3_4:\n              assert abs(boston_under_15 - expected_boston_under_15) < 1e-2, \\\n        AssertionError: Expected Boston value close to 46.5, but got 9.3"
+        }
+    ]
+}

@@ -1,0 +1,73 @@
+{
+    "tests": [
+        {
+            "name": "Public Tests",
+            "visibility": "visible",
+            "output": "q11 results: All test cases passed!\n\nq31 results: All test cases passed!\n\nq15 results: All test cases passed!\n\nq21 results: All test cases passed!\n\nq14 results: All test cases passed!\n\nq41 results: All test cases passed!\n\nq13 results: All test cases passed!\n\nq12 results: All test cases passed!\n\nq22 results: All test cases passed!",
+            "status": "passed"
+        },
+        {
+            "name": "q11",
+            "score": 3,
+            "max_score": 3,
+            "visibility": "hidden",
+            "output": "q11 results: All test cases passed!"
+        },
+        {
+            "name": "q31",
+            "score": 0,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q31 results:\n    q31 - 1 result:\n        \u274c Test case failed\n        Error at line 15 in test q31:\n              assert isinstance(full_stats, np.ndarray), f\"Expected full_stats to be a numpy array, but got {type(full_stats)}\"\n        AssertionError: Expected full_stats to be a numpy array, but got <class 'tuple'>\n\n    q31 - 2 result:\n        \u274c Test case failed\n        Error at line 23 in test q31:\n              assert full_stats.shape == (2,), f\"Expected full_stats to have shape (2,), but got {full_stats.shape}\"\n        AttributeError: tuple' object has no attribute 'shape"
+        },
+        {
+            "name": "q15",
+            "score": 3,
+            "max_score": 3,
+            "visibility": "hidden",
+            "output": "q15 results: All test cases passed!"
+        },
+        {
+            "name": "q21",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q21 results: All test cases passed!"
+        },
+        {
+            "name": "q14",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q14 results: All test cases passed!"
+        },
+        {
+            "name": "q41",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q41 results: All test cases passed!"
+        },
+        {
+            "name": "q13",
+            "score": 3,
+            "max_score": 3,
+            "visibility": "hidden",
+            "output": "q13 results: All test cases passed!"
+        },
+        {
+            "name": "q12",
+            "score": 3,
+            "max_score": 3,
+            "visibility": "hidden",
+            "output": "q12 results: All test cases passed!"
+        },
+        {
+            "name": "q22",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q22 results: All test cases passed!"
+        }
+    ]
+}

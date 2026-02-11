@@ -1,0 +1,108 @@
+{
+    "tests": [
+        {
+            "name": "Public Tests",
+            "visibility": "visible",
+            "output": "q35 results: All test cases passed!\n\nq11 results: All test cases passed!\n\nq31 results: All test cases passed!\n\nq21 results: All test cases passed!\n\nq34 results: All test cases passed!\n\nq24 results: All test cases passed!\n\nq33 results: All test cases passed!\n\nq23 results: All test cases passed!\n\nq13 results: All test cases passed!\n\nq42 results: All test cases passed!\n\nq36 results: All test cases passed!\n\nq12 results: All test cases passed!\n\nq32 results: All test cases passed!\n\nq22 results: All test cases passed!",
+            "status": "passed"
+        },
+        {
+            "name": "q35",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q35 results: All test cases passed!"
+        },
+        {
+            "name": "q11",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q11 results: All test cases passed!"
+        },
+        {
+            "name": "q31",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q31 results: All test cases passed!"
+        },
+        {
+            "name": "q21",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q21 results: All test cases passed!"
+        },
+        {
+            "name": "q34",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q34 results: All test cases passed!"
+        },
+        {
+            "name": "q24",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q24 results: All test cases passed!"
+        },
+        {
+            "name": "q33",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q33 results: All test cases passed!"
+        },
+        {
+            "name": "q23",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q23 results: All test cases passed!"
+        },
+        {
+            "name": "q13",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q13 results: All test cases passed!"
+        },
+        {
+            "name": "q42",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q42 results: All test cases passed!"
+        },
+        {
+            "name": "q36",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q36 results: All test cases passed!"
+        },
+        {
+            "name": "q12",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q12 results: All test cases passed!"
+        },
+        {
+            "name": "q32",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q32 results: All test cases passed!"
+        },
+        {
+            "name": "q22",
+            "score": 4,
+            "max_score": 4,
+            "visibility": "hidden",
+            "output": "q22 results: All test cases passed!"
+        }
+    ]
+}

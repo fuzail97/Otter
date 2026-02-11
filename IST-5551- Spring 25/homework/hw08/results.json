@@ -1,0 +1,87 @@
+{
+    "tests": [
+        {
+            "name": "Public Tests",
+            "visibility": "visible",
+            "output": "q01 results: All test cases passed!\n\nq11 results: All test cases passed!\n\nq05 results: All test cases passed!\n\nq04 results: All test cases passed!\n\nq10 results: All test cases passed!\n\nq07 results: All test cases passed!\n\nq03 results: All test cases passed!\n\nq02 results: All test cases passed!\n\nq06 results: All test cases passed!\n\nq09 results: All test cases passed!\n\nq08 results: All test cases passed!",
+            "status": "passed"
+        },
+        {
+            "name": "q01",
+            "score": 1,
+            "max_score": 1,
+            "visibility": "hidden",
+            "output": "q01 results: All test cases passed!"
+        },
+        {
+            "name": "q11",
+            "score": 1,
+            "max_score": 1,
+            "visibility": "hidden",
+            "output": "q11 results: All test cases passed!"
+        },
+        {
+            "name": "q05",
+            "score": 1,
+            "max_score": 1,
+            "visibility": "hidden",
+            "output": "q05 results: All test cases passed!"
+        },
+        {
+            "name": "q04",
+            "score": 1,
+            "max_score": 1,
+            "visibility": "hidden",
+            "output": "q04 results: All test cases passed!"
+        },
+        {
+            "name": "q10",
+            "score": 1,
+            "max_score": 1,
+            "visibility": "hidden",
+            "output": "q10 results: All test cases passed!"
+        },
+        {
+            "name": "q07",
+            "score": 1,
+            "max_score": 1,
+            "visibility": "hidden",
+            "output": "q07 results: All test cases passed!"
+        },
+        {
+            "name": "q03",
+            "score": 1,
+            "max_score": 1,
+            "visibility": "hidden",
+            "output": "q03 results: All test cases passed!"
+        },
+        {
+            "name": "q02",
+            "score": 1,
+            "max_score": 1,
+            "visibility": "hidden",
+            "output": "q02 results: All test cases passed!"
+        },
+        {
+            "name": "q06",
+            "score": 1,
+            "max_score": 1,
+            "visibility": "hidden",
+            "output": "q06 results: All test cases passed!"
+        },
+        {
+            "name": "q09",
+            "score": 1,
+            "max_score": 1,
+            "visibility": "hidden",
+            "output": "q09 results: All test cases passed!"
+        },
+        {
+            "name": "q08",
+            "score": 1,
+            "max_score": 1,
+            "visibility": "hidden",
+            "output": "q08 results: All test cases passed!"
+        }
+    ]
+}
